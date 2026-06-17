@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的个人主页</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 顶部导航 -->
+  <nav>
+    <a href="#about">关于我</a>
+    <a href="#guestbook">留言板</a>
+  </nav>
+
+  <!-- 主体内容 -->
+  <main>
+    <section id="about">
+      <h1>👋 欢迎来到我的主页</h1>
+      <p>这里是 bairu.cc.cd ，一个用 Vercel 搭起来的小站 ✨</p>
+    </section>
+
+    <section id="guestbook">
+      <h2>📝 留言板</h2>
+      <form onsubmit="addMsg(event)">
+        <input type="text" id="msgInput" placeholder="说点什么吧…" required />
+        <button type="submit">发送</button>
+      </form>
+      <ul id="msgList"></ul>
+    </section>
+  </main>
+
+  <script>
+    function addMsg(e) {
+      e.preventDefault();
+      const input = document.getElementById('msgInput');
+      const ul = document.getElementById('msgList');
+      const li = document.createElement('li');
+      li.textContent = input.value;
+      ul.prepend(li);
+      input.value = '';
+    }
+  </script>
+
+</body>
+</html>
